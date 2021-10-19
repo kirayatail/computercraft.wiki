@@ -26,6 +26,18 @@ Attempts a websocket connection and performs a handshake, registering applicatio
 
 Disconnects from the server, sets ID from handshake to `nil`
 
+## group
+* **Parameters**: string
+* **Return**: void
+
+Sets the group property locally and sends the data to the server. Groups can be used to associate clients for batch processing, for example: Multi block battery systems can have multiple computers for monitoring, and those are ideally grouped as a big unit.
+
+## hidden
+* **Parameters**: boolean
+* **Return**: void
+
+Sets the hidden property locally and sends the data to the server. The server may take this property into account for hiding clients that are not supposed to show up on controller dashboards, for example: Clients that are grouped and processed together may be hidden to avoid duplication. Server may choose to forward hidden clients - or not.
+
 ## id
 * **Parameters**: void
 * **Return**: ID: integer | nil
@@ -71,4 +83,45 @@ This is a special function which allows Websocket to run with its own event list
 ```
 parallel.waitForAny(keyListener, programLoop, ws.runtime)
 ```
-This loop is yielding for OS events and only concerns itself with websocket events, 
+This indefinite loop is yielding for OS events and only concerns itself with websocket events. 
+
+# Examples
+
+Here are a few simple examples of how to use the API
+
+## Door opener
+Program registers one single method that doesn't change apart from the `value`, which changes by the toggle. The `'toggle'` type is server dependent, but should behave like a latching boolean, possibly rendered like a checkbox form element.
+
+As the method `fn` returns the same value it received, the state change is acknowledged and sent to the server.
+
+The final statement `ws.runtime()` will invoke an infinite loop that continuously listens for websocket events - the program will not return.
+
+```
+local ws = require('websocket')
+
+ws.methods({
+  {
+    type = 'toggle',
+    key = 'Open',
+    value = false,
+    fn = function(openDoor)
+      redstone.setOutput('right', openDoor)
+      return openDoor
+    end
+  }
+})
+
+ws.connect('Door')
+ws.runtime()
+```
+
+## User controlled websocket lifecycle
+
+This program demonstrates how the user can control connecting/disconnecting the websocket features and even halt the program while using the websocket module.
+
+```
+local ws = require('websocket')
+
+function keyboard()
+  running = true
+  while running do
