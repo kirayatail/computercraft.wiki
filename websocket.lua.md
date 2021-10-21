@@ -83,7 +83,7 @@ This is a special function which allows Websocket to run with its own event list
 ```
 parallel.waitForAny(keyListener, programLoop, ws.runtime)
 ```
-This indefinite loop is yielding for OS events and only concerns itself with websocket events. 
+This indefinite loop is waiting for OS events and only concerns itself with websocket events. 
 
 # Examples
 
