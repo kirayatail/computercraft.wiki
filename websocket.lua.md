@@ -117,11 +117,27 @@ ws.runtime()
 
 ## User controlled websocket lifecycle
 
-This program demonstrates how the user can control connecting/disconnecting the websocket features and even halt the program while using the websocket module.
+This program demonstrates how the user can control connecting/disconnecting the websocket features and even halt the program while using the websocket module. Pressing 'C' will toggle the websocket connection, pressing 'Q' will halt the program.
 
 ```
 local ws = require('websocket')
 
 function keyboard()
-  running = true
+  local running = true
   while running do
+    local evt, key = os.pullEvent('key')
+    if key == keys.c then
+      if ws.isConnected() then
+        ws.disconnect()
+      else
+        ws.connect('computer')
+      end
+    end
+    if key == keys.q then
+      running = false
+    end
+  end
+end
+
+parallel.waitForAny(keyboard, ws.runtime)
+```
