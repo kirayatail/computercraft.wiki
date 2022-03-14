@@ -11,3 +11,14 @@ The program is currently a thread-blocking DOS style visual UI with hotkeys. You
 Installed programs reside in the `/` folder, in the future this may become configurable. As the installer is capable of updating and removing itself, be careful not to remove it in error.
 
 The installer does not keep a local index of installed programs, it simply checks the file system.
+
+## Changelog
+
+### 8
+Autostart feature: By the push of a button the installer will write the `startup.lua` file to set a program of your choice to auto start. Setting autostart forces install, uninstalling a program will remove the autostart.
+
+### 4
+Simple and unfinished layout for pocket computers. WIP.
+
+### 2
+Added multi keybindings for most common tasks. 'I' and <enter> for install, 'R' and <delete> for remove.
