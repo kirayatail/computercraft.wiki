@@ -141,3 +141,29 @@ end
 
 parallel.waitForAny(keyboard, ws.runtime)
 ```
+
+# Changelog
+
+## 9, 10, 11, 12
+Bugfixes
+
+## 8
+Support empty lists of 'info' and 'methods'
+
+## 7
+Bugfix
+
+## 6
+Add application properties 'hidden' and 'group'. Add support for automatically reconnecting.
+
+## 4, 5
+Bugfixes related to conf file
+
+## 3
+Move configuration file to `var/websocket.conf`, Add migration support for older versions - conf file will be moved automatically.
+
+## 2
+Methods have optional extra parameters "min" and "max", typically used in range type actions
+
+## 1
+Initial version
